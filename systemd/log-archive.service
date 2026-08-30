@@ -1,0 +1,8 @@
+[Unit]
+Description=Archive old application logs
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/java -jar /opt/log-archive-tool/log-archive-tool-1.0.0.jar --source /var/log/myapp --destination /var/log/myapp/archive --older-than 7d --pattern "*.log" --delete
